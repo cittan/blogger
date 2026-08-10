@@ -23,6 +23,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  other: {
+    'msvalidate.01': '5E0C01F1E10A48A1FE0795716288B54E',
+  },
 }
 
 export default function RootLayout({
