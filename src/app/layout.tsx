@@ -35,6 +35,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="zh-CN">
+      <head>
+        <meta name="msvalidate.01" content="5E0C01F1E10A48A1FE0795716288B54E" />
+      </head>
       <body>
         <Providers>
           <BackgroundEffects />
