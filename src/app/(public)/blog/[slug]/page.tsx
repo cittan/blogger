@@ -11,6 +11,7 @@ import { PostsRepository } from '@/server/repositories/posts'
 import { PostsService } from '@/server/services/posts'
 import type { Post } from '@/types'
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 
 export const runtime = 'edge'
 export const dynamic = 'force-dynamic'
@@ -45,9 +46,16 @@ async function getPostWithView(slug: string): Promise<Post | null> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await getPostWithoutView(slug)
+  if (!post) {
+    return {
+      title: '文章不存在',
+      robots: { index: false, follow: false },
+    }
+  }
+
   return {
-    title: post?.title ?? slug,
-    description: post?.summary ?? '',
+    title: post.title,
+    description: post.summary,
   }
 }
 
@@ -55,13 +63,7 @@ export default async function PostPage({ params }: Props) {
   const { slug } = await params
   const post = await getPostWithView(slug)
 
-  if (!post) {
-    return (
-      <div className="max-w-content mx-auto px-6 py-12 text-center">
-        <p className="text-text-secondary">文章不存在或已被删除。</p>
-      </div>
-    )
-  }
+  if (!post) notFound()
 
   const coverSrc = getCoverSrc(post.cover)
   return (

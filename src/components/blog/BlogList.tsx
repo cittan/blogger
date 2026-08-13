@@ -4,8 +4,10 @@ import { useState, useEffect, useRef } from 'react'
 import { useInfinitePosts } from '@/hooks/useApi'
 import { PostCard, PostCardSkeleton } from './PostCard'
 import { CategoryFilter } from './CategoryFilter'
+import type { PaginatedResponse } from '@/types/api'
+import type { PostListItem } from '@/types'
 
-export function BlogList() {
+export function BlogList({ initialPage }: { initialPage: PaginatedResponse<PostListItem> }) {
   const [category, setCategory] = useState('')
   const sentinelRef = useRef<HTMLDivElement>(null)
 
@@ -18,7 +20,10 @@ export function BlogList() {
     hasNextPage,
     isFetchingNextPage,
     refetch,
-  } = useInfinitePosts({ limit: 20, category: category || undefined })
+  } = useInfinitePosts(
+    { limit: 20, category: category || undefined },
+    category ? undefined : initialPage
+  )
 
   // IntersectionObserver: trigger fetchNextPage when sentinel enters viewport
   useEffect(() => {

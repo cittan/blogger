@@ -31,10 +31,15 @@ function PostCover({ cover, title }: { cover: string; title: string }) {
   )
 }
 
-export function PostCard({ post }: { post: PostListItem }) {
-
+export function PostCard({
+  post,
+  href = `/blog/${post.slug}`,
+}: {
+  post: PostListItem
+  href?: string
+}) {
   return (
-    <Link href={`/blog/${post.slug}`} className="block group">
+    <Link href={href} className="block group">
       <Card hover padding="md" className="relative transition-all duration-300 group-hover:translate-x-1">
         {/* 置顶标识 */}
         {post.isPinned && (

@@ -1,37 +1,56 @@
-'use client'
-
-import { use } from 'react'
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { MarkdownRenderer } from '@/components/blog/MarkdownRenderer'
 import { ProgressBar } from '@/components/blog/ProgressBar'
 import { Divider } from '@/components/ui/Divider'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { getCoverSrc } from "@/utils/image"
+import { getCoverSrc } from '@/utils/image'
 import { formatDateWithDot } from '@/utils/date'
-import { useEssay } from '@/hooks/useApi'
+import { getDB } from '@/server/db'
+import { EssaysRepository } from '@/server/repositories/essays'
+import type { Essay } from '@/types'
 
 export const runtime = 'edge'
+export const dynamic = 'force-dynamic'
 
-export default function EssayPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params)
-  const { data: essay, isLoading, isError } = useEssay(slug)
+interface Props {
+  params: Promise<{ slug: string }>
+}
 
-  if (isLoading) {
-    return (
-      <div className="max-w-content mx-auto px-6 py-12">
-        <Skeleton className="h-8 w-2/3 mb-4" />
-        <Skeleton className="h-4 w-32 mb-10" />
-        <Skeleton className="h-96" />
-      </div>
-    )
+async function getEssay(slug: string): Promise<Essay | null> {
+  const db = getDB()
+  if (!db) return null
+
+  try {
+    return await new EssaysRepository(db).getBySlug(slug)
+  } catch {
+    return null
+  }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const essay = await getEssay(slug)
+
+  if (!essay) {
+    return {
+      title: '杂谈不存在',
+      robots: { index: false, follow: false },
+    }
   }
 
-  if (isError || !essay) {
-    return (
-      <div className="max-w-content mx-auto px-6 py-12 text-center">
-        <p className="text-text-secondary">杂谈不存在。</p>
-      </div>
-    )
+  return {
+    title: essay.title,
+    description: essay.summary,
   }
+}
+
+export default async function EssayPage({ params }: Props) {
+  const { slug } = await params
+  const essay = await getEssay(slug)
+
+  if (!essay) notFound()
+
+  const coverSrc = getCoverSrc(essay.cover)
 
   return (
     <>
@@ -45,7 +64,13 @@ export default function EssayPage({ params }: { params: Promise<{ slug: string }
             <span>{essay.readingTime} min read</span>
           </div>
         </header>
-        {getCoverSrc(essay.cover) && <img src={getCoverSrc(essay.cover)!} alt={essay.title} className="w-full rounded-journal mb-10 object-cover max-h-96" />}
+        {coverSrc && (
+          <img
+            src={coverSrc}
+            alt={essay.title}
+            className="w-full rounded-journal mb-10 object-cover max-h-96"
+          />
+        )}
         <MarkdownRenderer content={essay.content} />
         <Divider />
       </article>

@@ -3,6 +3,7 @@
 import { useQuery, useInfiniteQuery } from '@tanstack/react-query'
 import type { PaginatedResponse } from '@/types/api'
 import type { PostListItem, Post, Anime, Essay, Friend, SiteStats } from '@/types'
+import { getInitialPostsQueryData } from './initialData'
 
 const BASE = '/api/v1'
 
@@ -32,7 +33,10 @@ export function usePosts(params?: { cursor?: string; limit?: number; category?: 
 }
 
 // --- Posts (infinite scroll) ---
-export function useInfinitePosts(params?: { limit?: number; category?: string }) {
+export function useInfinitePosts(
+  params?: { limit?: number; category?: string },
+  initialPage?: PaginatedResponse<PostListItem>
+) {
   return useInfiniteQuery({
     queryKey: ['posts', 'infinite', params],
     queryFn: async ({ pageParam }) => {
@@ -50,6 +54,7 @@ export function useInfinitePosts(params?: { limit?: number; category?: string })
       return json.data as PaginatedResponse<PostListItem>
     },
     initialPageParam: null as string | null,
+    initialData: initialPage ? getInitialPostsQueryData(initialPage) : undefined,
     getNextPageParam: (lastPage) => lastPage.hasMore ? lastPage.nextCursor : undefined,
     staleTime: 5 * 60 * 1000,
     retry: 1,
