@@ -110,12 +110,17 @@ export function EntryPage() {
         </h1>
 
         {/* Tagline */}
-        <p
-          ref={taglineRef}
-          className="text-base text-text-secondary tracking-wider"
-        >
-          只会vibe coding的fw一个
-        </p>
+        <div className="max-w-xl text-center">
+          <p
+            ref={taglineRef}
+            className="text-base text-text-secondary tracking-wider"
+          >
+            只会vibe coding的fw一个
+          </p>
+          <p className="mt-4 text-sm leading-7 text-text-secondary/70">
+            记录前端开发、TypeScript、Next.js、Cloudflare、动漫与日常思考。
+          </p>
+        </div>
 
         {/* Enter button */}
         <Link

@@ -4,17 +4,33 @@ import { BackgroundEffects } from '@/components/layout/BackgroundEffects'
 import { Providers } from './providers'
 import './global.css'
 
+const siteDescription = 'cittan 的个人博客，记录前端开发、TypeScript、Next.js、Cloudflare、动漫与日常思考。'
+
 export const metadata: Metadata = {
   title: {
     default: 'cittan',
     template: '%s — cittan',
   },
-  description: '只会vibe coding的fw一个',
+  description: siteDescription,
   metadataBase: new URL('https://cittan.blog'),
+  alternates: {
+    canonical: '/',
+    types: {
+      'application/rss+xml': '/rss.xml',
+    },
+  },
   openGraph: {
     title: 'cittan',
-    description: '只会vibe coding的fw一个',
+    description: siteDescription,
     type: 'website',
+    url: '/',
+    siteName: 'cittan',
+    locale: 'zh_CN',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'cittan',
+    description: siteDescription,
   },
   icons: {
     icon: '/api/v1/images?key=avatar/favicon.png',

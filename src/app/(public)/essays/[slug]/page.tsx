@@ -6,6 +6,7 @@ import { Divider } from '@/components/ui/Divider'
 import { getCoverSrc } from '@/utils/image'
 import { formatDateWithDot } from '@/utils/date'
 import { getDB } from '@/server/db'
+import { createArticleJsonLd, createArticleMetadata } from '@/lib/metadata'
 import { EssaysRepository } from '@/server/repositories/essays'
 import type { Essay } from '@/types'
 
@@ -38,10 +39,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
-  return {
-    title: essay.title,
-    description: essay.summary,
-  }
+  return createArticleMetadata(
+    {
+      title: essay.title,
+      slug: essay.slug,
+      summary: essay.summary,
+      cover: getCoverSrc(essay.cover),
+      publishedAt: essay.publishedAt,
+      updatedAt: essay.updatedAt,
+    },
+    'essays'
+  )
 }
 
 export default async function EssayPage({ params }: Props) {
@@ -51,9 +59,24 @@ export default async function EssayPage({ params }: Props) {
   if (!essay) notFound()
 
   const coverSrc = getCoverSrc(essay.cover)
+  const jsonLd = createArticleJsonLd(
+    {
+      title: essay.title,
+      slug: essay.slug,
+      summary: essay.summary,
+      cover: coverSrc,
+      publishedAt: essay.publishedAt,
+      updatedAt: essay.updatedAt,
+    },
+    'essays'
+  )
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <ProgressBar />
       <article className="max-w-content mx-auto px-6 py-12">
         <header className="mb-10">

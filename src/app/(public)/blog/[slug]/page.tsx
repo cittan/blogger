@@ -12,6 +12,7 @@ import { PostsService } from '@/server/services/posts'
 import type { Post } from '@/types'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { createArticleJsonLd, createArticleMetadata } from '@/lib/metadata'
 
 export const runtime = 'edge'
 export const dynamic = 'force-dynamic'
@@ -53,10 +54,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
-  return {
-    title: post.title,
-    description: post.summary,
-  }
+  return createArticleMetadata(
+    {
+      title: post.title,
+      slug: post.slug,
+      summary: post.summary,
+      cover: getCoverSrc(post.cover),
+      publishedAt: post.publishedAt,
+      updatedAt: post.updatedAt,
+    },
+    'blog'
+  )
 }
 
 export default async function PostPage({ params }: Props) {
@@ -66,8 +74,24 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound()
 
   const coverSrc = getCoverSrc(post.cover)
+  const jsonLd = createArticleJsonLd(
+    {
+      title: post.title,
+      slug: post.slug,
+      summary: post.summary,
+      cover: coverSrc,
+      publishedAt: post.publishedAt,
+      updatedAt: post.updatedAt,
+    },
+    'blog'
+  )
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <ProgressBar />
       <article className="max-w-content mx-auto px-6 py-12">
         <header className="mb-10">

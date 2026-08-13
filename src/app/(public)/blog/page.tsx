@@ -7,7 +7,13 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: '博客',
-  description: '技术 · 生活 · 动漫',
+  description: 'cittan 关于前端开发、TypeScript、Next.js、Cloudflare、生活与动漫的文章。',
+  alternates: { canonical: '/blog' },
+  openGraph: {
+    title: '博客 — cittan',
+    description: '前端开发、TypeScript、Next.js、Cloudflare、生活与动漫。',
+    url: '/blog',
+  },
 }
 
 export const runtime = 'edge'

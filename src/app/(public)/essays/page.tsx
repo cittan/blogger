@@ -9,6 +9,12 @@ export const runtime = 'edge'
 export const metadata: Metadata = {
   title: '杂谈',
   description: 'cittan 关于生活、兴趣和日常思考的随笔。',
+  alternates: { canonical: '/essays' },
+  openGraph: {
+    title: '杂谈 — cittan',
+    description: '关于生活、兴趣和日常思考的随笔。',
+    url: '/essays',
+  },
 }
 
 async function getEssays(): Promise<Essay[]> {
