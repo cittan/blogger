@@ -5,7 +5,7 @@ export const runtime = 'edge'
 
 const SITE = {
   title: 'cittan',
-  url: 'https://cittan.blog',
+  url: 'https://www.cittan.top',
   description: '只会vibe coding的fw一个',
 }
 

@@ -9,17 +9,17 @@ describe('SEO route configuration', () => {
         allow: '/',
         disallow: ['/admin/', '/api/'],
       },
-      sitemap: 'https://cittan.blog/sitemap.xml',
+      sitemap: 'https://www.cittan.top/sitemap.xml',
     })
   })
 
   it('includes canonical public entry points in the sitemap', () => {
     expect(getStaticSitemapEntries().map((entry) => entry.url)).toEqual([
-      'https://cittan.blog',
-      'https://cittan.blog/blog',
-      'https://cittan.blog/essays',
-      'https://cittan.blog/anime',
-      'https://cittan.blog/friends',
+      'https://www.cittan.top',
+      'https://www.cittan.top/blog',
+      'https://www.cittan.top/essays',
+      'https://www.cittan.top/anime',
+      'https://www.cittan.top/friends',
     ])
   })
 })

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-export const SITE_URL = 'https://cittan.blog'
+export const SITE_URL = 'https://www.cittan.top'
 
 export function getRobotsConfig(): MetadataRoute.Robots {
   return {

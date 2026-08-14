@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s — cittan',
   },
   description: siteDescription,
-  metadataBase: new URL('https://cittan.blog'),
+  metadataBase: new URL('https://www.cittan.top'),
   alternates: {
     canonical: '/',
     types: {

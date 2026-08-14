@@ -15,10 +15,10 @@ describe('article SEO metadata', () => {
     expect(createArticleMetadata(article, 'blog')).toMatchObject({
       title: article.title,
       description: article.summary,
-      alternates: { canonical: 'https://cittan.blog/blog/next-seo' },
+      alternates: { canonical: 'https://www.cittan.top/blog/next-seo' },
       openGraph: {
         type: 'article',
-        url: 'https://cittan.blog/blog/next-seo',
+        url: 'https://www.cittan.top/blog/next-seo',
         images: [{ url: article.cover, alt: article.title }],
       },
       twitter: {
@@ -33,7 +33,7 @@ describe('article SEO metadata', () => {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
       headline: article.title,
-      url: 'https://cittan.blog/blog/next-seo',
+      url: 'https://www.cittan.top/blog/next-seo',
       datePublished: article.publishedAt,
       dateModified: article.updatedAt,
       author: { '@type': 'Person', name: 'cittan' },
