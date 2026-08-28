@@ -35,7 +35,7 @@ export function Header() {
           ) : (
             <img
               src="/api/v1/images?key=avatar/1681626144781ff515610fa5fd34db730dbf3d19b3405bbc4.jpg"
-              alt=""
+              alt="cittan 的博客头像"
               className="w-5 h-5 rounded-full object-cover"
               onError={() => setAvatarError(true)}
             />
