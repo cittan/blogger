@@ -8,7 +8,7 @@ const siteDescription = 'cittan 的个人博客，记录前端开发、TypeScrip
 
 export const metadata: Metadata = {
   title: {
-    default: 'cittan',
+    default: 'cittan 的个人博客 - 前端开发、TypeScript、Next.js 与动漫日常',
     template: '%s — cittan',
   },
   description: siteDescription,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'cittan',
+    title: 'cittan 的个人博客 - 前端开发、TypeScript、Next.js 与动漫日常',
     description: siteDescription,
     type: 'website',
     url: '/',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'cittan',
+    title: 'cittan 的个人博客 - 前端开发、TypeScript、Next.js 与动漫日常',
     description: siteDescription,
   },
   icons: {
